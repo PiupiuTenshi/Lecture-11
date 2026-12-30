@@ -1,0 +1,26 @@
+Orders API listening at http://127.0.0.1:50309
+GET /api/v1/orders -> HTTP 401 (missing JWT)
+GET /api/v1/orders -> HTTP 401 (expired JWT)
+GET /api/v1/orders -> HTTP 200
+POST /api/v1/orders -> HTTP 400 (invalid items)
+POST /api/v1/orders -> HTTP 201
+  status=pending | _links: cancel, collection, pay, self, update
+GET /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5 -> HTTP 200
+  status=pending | _links: cancel, collection, pay, self, update
+GET /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5 -> HTTP 404 (different owner)
+PUT /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5 -> HTTP 200
+  status=pending | _links: cancel, collection, pay, self, update
+POST /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5/ship -> HTTP 409 (pending cannot ship)
+POST /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5/pay -> HTTP 200
+  status=paid | _links: collection, self, ship
+POST /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5/ship -> HTTP 200
+  status=shipped | _links: collection, self
+DELETE /api/v1/orders/b2187f94-7415-4614-84da-f6bf1b13cfe5 -> HTTP 409 (shipped cannot be deleted)
+POST /api/v1/orders -> HTTP 201
+  status=pending | _links: cancel, collection, pay, self, update
+POST /api/v1/orders/8dc40e5c-8600-4383-8e36-96a1e7f9a1fb/cancel -> HTTP 200
+  status=cancelled | _links: collection, delete, self
+DELETE /api/v1/orders/8dc40e5c-8600-4383-8e36-96a1e7f9a1fb -> HTTP 204
+GET /api/v1/orders/8dc40e5c-8600-4383-8e36-96a1e7f9a1fb -> HTTP 404
+GET /openapi.yaml -> HTTP 200
+PASS: HTTP, JWT, state transitions and HATEOAS links verified
